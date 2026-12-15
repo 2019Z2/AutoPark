@@ -11,7 +11,7 @@ Adafruit_SH1106G display = Adafruit_SH1106G(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, 
 
 // --- הגדרות חיישן מרחק HC-SR04 ---
 const int trigPin = 9;
-const int echoPin = 10;
+const int echoPin = 8;
 const float MIN_FREE_DISTANCE = 25.0; // מרחק מינימלי בס"מ כדי שהחניה תיחשב פנויה
 
 // --- הגדרות מנועים ---
@@ -93,6 +93,7 @@ void loop() {
   // --- שלב 1: הגעה לחניה ובדיקה האם היא פנויה ---
   if (currentState == SEARCHING) {
     if (state == 0b1110 || state == 0b1111) {
+       float distance = getDistanceCm();
       junctionsPassed++;
 
       // 1. התקדמות קדימה כדי שחיישן המרחק יהיה בדיוק מול פתח החניה
@@ -104,7 +105,7 @@ void loop() {
       delay(350);
 
       // 3. מדידת מרחק והצגה על המסך
-      float distance = getDistanceCm();
+     
       showSpotStatus(junctionsPassed, distance);
       delay(350);
 
